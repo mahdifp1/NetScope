@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#090e18" />
+    <meta name="referrer" content="no-referrer" />
+    <title>NetScope • تست سرعت اینترنت</title>
+    <link rel="icon" href="logo.svg" />
+    <link rel="stylesheet" href="style.css" />
+    <script defer src="measure.js"></script>
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <header>
+      <div class="wrap bar">
+        <a class="brand" dir="ltr" href="./index.html"
+          ><img src="logo.svg" width="38" alt="" />NetScope</a
+        >
+        <nav>
+          <button class="active" data-page="test">
+            <i data-i="meter"></i><span data-t="test"></span>
+          </button>
+          <button data-page="history">
+            <i data-i="history"></i><span data-t="history"></span>
+          </button>
+          <button data-page="compare">
+            <i data-i="compare"></i><span data-t="compare"></span>
+          </button>
+        </nav>
+        <div class="tools">
+          <button id="lang"><i data-i="globe"></i><span>EN</span></button>
+          <a
+            href="https://github.com/mahdifp1/NetScope"
+            title="GitHub"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><i data-i="code"></i>GitHub</a
+          >
+        </div>
+      </div>
+    </header>
+    <main class="wrap">
+      <section id="test">
+        <div class="heading">
+          <div>
+            <h1 data-t="title"></h1>
+            <span id="status" role="status"></span>
+          </div>
+          <button id="server">
+            <i data-i="server"></i><bdi id="host">Cloudflare</bdi><i data-i="chevron"></i>
+          </button>
+        </div>
+        <div class="dash">
+          <article class="instrument">
+            <div class="dial" dir="ltr">
+              <svg viewBox="0 0 400 344" id="gauge" aria-hidden="true"></svg>
+              <div class="center">
+                <span id="phase" dir="auto"></span><strong id="rate">0.00</strong
+                ><small>Mbps</small>
+              </div>
+            </div>
+            <button class="primary" id="start">
+              <i data-i="bolt"></i><span data-t="start"></span>
+            </button>
+            <div class="limit"><i data-i="info"></i><span data-t="cap"></span></div>
+          </article>
+          <div class="readings">
+            <div id="metrics"></div>
+            <article class="graph">
+              <div class="legend">
+                <h2 data-t="chart"></h2>
+                <div>
+                  <span class="down" data-t="down"></span><span class="up" data-t="up"></span>
+                </div>
+              </div>
+              <div class="plot" dir="ltr">
+                <canvas id="chart"></canvas>
+                <div id="blank"><i data-i="pulse"></i><span data-t="waiting"></span></div>
+              </div>
+            </article>
+          </div>
+        </div>
+        <div class="bottom">
+          <button class="link" id="help"><i data-i="info"></i><span data-t="how"></span></button>
+          <button class="secondary" id="export" disabled>
+            <i data-i="image"></i><span data-t="save"></span>
+          </button>
+        </div>
+      </section>
+      <section id="history" hidden>
+        <div class="heading">
+          <h1 data-t="history"></h1>
+          <button id="clear" class="secondary" data-t="clear"></button>
+        </div>
+        <p data-t="local"></p>
+        <div id="records"></div>
+      </section>
+      <section id="compare" hidden>
+        <div class="heading"><h1 data-t="compare"></h1></div>
+        <div id="pairs"></div>
+      </section>
+      <div id="notice" role="alert" hidden></div>
+    </main>
+    <footer class="wrap">
+      <span dir="ltr">NetScope &nbsp; / &nbsp; v1.0.0</span
+      ><a href="https://github.com/mahdifp1" dir="ltr" rel="noopener noreferrer" target="_blank"
+        >by @mahdifp1</a
+      >
+    </footer>
+    <dialog id="settings">
+      <form id="form">
+        <div class="legend">
+          <h2 data-t="target"></h2>
+          <button class="close" type="button" aria-label="Close">×</button>
+        </div>
+        <p data-t="customHint"></p>
+        <label for="url" data-t="address"></label
+        ><input
+          id="url"
+          dir="ltr"
+          type="url"
+          placeholder="https://speed.example.com"
+          maxlength="160"
+          required
+        />
+        <button type="button" class="link" id="default" data-t="reset"></button>
+        <button class="primary" data-t="apply"></button>
+      </form>
+    </dialog>
+    <dialog id="about">
+      <div class="legend">
+        <h2 data-t="how"></h2>
+        <button class="close" aria-label="Close">×</button>
+      </div>
+      <p data-t="details"></p>
+      <p data-t="privacy"></p>
+    </dialog>
+  </body>
+</html>

@@ -1,0 +1,13 @@
+{
+  "name": "netscope",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Browser-based internet quality tests and a self-hosted HTTP measurement endpoint",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test",
+    "loss": "node tools/loss.js"
+  }
+}
